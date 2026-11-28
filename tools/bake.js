@@ -27,12 +27,13 @@ const under = (dir, ok) => fs.readdirSync(path.join(HERE, dir), { withFileTypes:
   e.isDirectory() ? under(dir + '/' + e.name, ok) : ok(e.name) ? [dir + '/' + e.name] : []);
 // .gitignore ships too: unzipped inside a git repository, the office's data/ (private details in plain text) must not
 // be offered for a commit. AGENTS.md and CLAUDE.md ship on purpose: they tell a person's AI helper how to set it up.
-const SHIP = ['server.js', 'index.html', 'start.cmd', 'install.cmd', 'uninstall.cmd', 'start-demo.cmd', 'README.md', 'LICENSE',
+const SHIP = ['server.js', 'index.html', 'start.cmd', 'install.cmd', 'uninstall.cmd', 'start-demo.cmd', 'README.md', 'CHANGELOG.md', 'LICENSE',
   'AGENTS.md', 'CLAUDE.md', 'package.json', 'projects.example.json', '.gitignore', '.gitattributes', 'office/hook.mjs', 'office/tools/people.mjs',
   ...under('lib', f => /\.(js|ps1)$/.test(f)), ...under('office/src', f => /\.mjs$/.test(f)),
   ...under('office/public', f => /^(index\.html|app\.ico|icon\.svg|[\w-]+\.(css|js))$/.test(f)),
   ...under('test', f => /\.test\.js$/.test(f)).filter(f => !f.startsWith('test/museum/')), ...under('test/museum', f => /\.(js|json)$/.test(f)),
   ...under('office/test', f => /\.mjs$/.test(f)), ...under('tools', f => /\.js$/.test(f)), ...under('demo', f => /\.js$/.test(f)),
+  ...(fs.existsSync(path.join(HERE, 'docs')) ? under('docs', f => /\.md$/.test(f)) : []),
   ...(fs.existsSync(path.join(HERE, 'screenshots')) ? under('screenshots', f => /\.png$/.test(f)) : [])];
 const EMPTY_PROJECTS = {
   note: 'The office\'s own list of names, descriptions and live addresses, keyed by project folder name. Nothing here is written into any project\'s folder. See README.md, "Names and descriptions".',

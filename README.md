@@ -2,92 +2,45 @@
 
 **A visual dashboard for Claude Code sessions and local development projects, on Windows.**
 
-See your AI coding threads as people working in a little office. Each person sits at their project's desk and shows
-whether they are working, thinking, waiting for your answer or gone home for the day. Beside them, every project has
-a tile: run its local copy, check its git and live site, audit it for common security faults, and back it up.
+For people who run several Claude Code threads across many projects on one Windows PC. See your AI coding threads as
+people working in a little office: each sits at their project's desk and shows whether they are working, thinking,
+waiting for your answer or gone home for the day. Beside them, every project has a tile: run its local copy, check its
+git and live site, audit it for common security faults, plan your day and back it up. It runs on your PC only.
 
-![The office: every room unlocked and furnished, the staff at work, and Needs attention](screenshots/office.png)
+![The office: rooms unlocked and furnished, the staff at their desks, Thoughts beside them and Needs attention on the right](screenshots/office.png)
 
-**[Install](#install-and-start)** · **[What you need](#what-you-need)** · **[Demo](#demo)** ·
-**[What's new](#whats-new-in-0120)** · **[Safety and privacy](#safety-and-privacy)** · **[Licence](#licence)**
+*The office (demo data): each thread is a person at their project's desk. Two stand with a "?" because they asked
+you something; Needs attention lists them first, then a live site that is down, audit faults, git work only on this PC
+and backups that are due.*
 
-## What's new in 0.1.20
+## Which one is for you?
 
-- **The planner keeps your categories.** A `categories.json` that was cut short, or held for a moment by another
-  program (a virus scanner, a sync program), could make the next planner save take every project out of its
-  categories. Now the categories are kept, and a planner read while a file was held is shown but never saved back.
-- **Keep last N keeps the backup it has just made.** A backup dated in the future (the PC's clock was ahead once, or
-  an index from another PC) could make Keep last 1 delete the new zip. A date after now now counts as now.
-- **Update recovers from a first link that was stopped part way.** A copy unpacked from the zip whose first Update now
-  was cut short (the office closed, the PC turned off) is linked again. A `.git` folder that could be your own is never
-  removed: Update says how to go on.
-- **Free port says when Windows does not answer.** On a busy PC, Windows can be slow to say which program holds a
-  port. The office asks again, and if it still does not know, it says so and stops nothing.
+There are two versions of the office. Pick one:
 
-## What's new in 0.1.19
+| | What it is | What it needs | What leaves your PC |
+|---|---|---|---|
+| **AI Head Office Overview** (this one) | The office **plus project tools**: a tile per project to run its local copy, git and live-site marks, a security audit, a To Do and project planner, prompts and backups | Windows 10 or 11 with Edge, Node.js 22 or newer | Plain checks of the live addresses you add; GitHub only when you press Check for updates (or tick a daily check for a newer Git) |
+| **[AI Office Overview](https://github.com/Matthew4509/ai-office-overview)** | **The office only**: your threads as staff, Needs attention, Favourites, Staff rewards and the Thoughts chat | Node.js 20 or newer (made for Windows) | Nothing (GitHub only when you press Update) |
 
-- **Saved passwords in Claude Code's settings files are now found.** When you pick "Yes, and don't ask again", Claude
-  Code keeps that command word for word in `.claude/settings.local.json`, a password you typed into it included, and
-  that file is often committed or zipped. The audit now reads `.claude/settings.json`, `.claude/settings.local.json`
-  and `.mcp.json` for a saved password, key or token (**AGENT-023**, High), so the publish guard stops a push that
-  would carry one. It knows `PGPASSWORD=`, `sshpass -p`, `mysql -p`, `curl -u`, tokens in addresses and headers, and
-  more. A variable (`$DB_URL`), a placeholder and a wildcard rule are left alone, and the value is never shown.
-- **Is the file kept out of git? (SEC-024, Medium).** `.claude/settings.local.json` holds saved approvals and git
-  tracks it, or the project's own `.gitignore` does not cover it. Claude Code adds the file to your *global* git ignore
-  list, but that never travels with the project, so it does not count.
-- **Backups warn too.** A backup of a project that holds such a secret says, in its note and its `.txt`, that the zip
-  is not encrypted. What is zipped is unchanged.
-- Rotate any password or key that was ever saved in one of these files: git history, forks and older zips keep copies.
+Both read the transcripts Claude Code already keeps and never change or send them. Both are independent projects, not
+made by Anthropic.
 
-## What's new in 0.1.18
+## Install in two minutes
 
-- **Prompts:** two new starter groups. **Coming soon** has a prompt for a one-page coming-soon site, and **Safety rules**
-  has a never-delete-files rule and a list of twelve standing rules, worded for Claude (memory), Claude Code
-  (`rules.md`) and ChatGPT. A prompt can carry an optional **credit** (who thought of it), shown as "Thanks to ...". A
-  starter group added in a new version comes once to a library made earlier, and one you delete does not come back.
-- **A stronger scanner.** New rules SEC-021, SEC-022, INJ-020 and AUTH-017; SEC-020 now finds filled-in secrets in a
-  `.env`. Very long lines are read in slices, password and secret names are checked with a minimum length, the High
-  secret rules also run in test folders, and slow patterns are bounded.
-- **Open review faults no longer read as a pass.** A project with a Review with AI fault open says the scanner found
-  nothing, not that it passed; the import window shows why a line was refused; the audit window notes that the guard
-  checks git history.
-- **Damaged files never wedge the office.** A data file or transcript that is the right kind but wrong inside is set
-  aside and read again, never written over. Network paths, short-name (8.3) folders and `\\?\` paths are refused,
-  long names are capped and hidden characters are stripped from names and prompts.
-- **Update** skips a stray unsigned tag in favour of the newest signed release, says when a restart is blocked, and
-  names the tags it skipped. The live-site checker is bounded on hostile pages, and git reads are capped.
-- **The page** has its own confirm window in place of every browser one, a result for **Check all**, tab arrow keys,
-  focus that returns where it was, a confirm before a bulk report-back of more than ten rows, and a throttled save.
-- **Smaller:** long text wraps; To Do refuses a bad size; Check a skill catches a `.env` in an image address; a set-up
-  remote is not "no remote"; the first-run window says the yes covers the command, not the project's files.
-- **Release zips** are built from the committed files and only after a full test pass on the same tree.
+1. You need **Windows 10 or 11** with **Microsoft Edge** (it ships with Windows) and **Node.js 22 or newer**
+   (`install.cmd` offers to install it for you). No npm packages, no admin rights.
+2. Put it **inside the folder that holds your projects** (for example `C:\Users\you\projects`): unzip the
+   [release zip](https://github.com/Matthew4509/ai-head-office-overview/releases), or run
+   `git clone https://github.com/Matthew4509/ai-head-office-overview.git` there.
+3. Double-click **`install.cmd`**. It checks Node.js, asks about a desktop shortcut and Start with Windows, and opens
+   the office at <http://127.0.0.1:8880/>.
 
-- **Review with AI is sturdier.** Listing the files to review stops at its limit even inside one huge folder, and the search for forms reads at most 300 files. A reported fault whose place is longer than 300 characters is refused, and the "Findings" heading is matched more strictly. A fault list that cannot be read is moved aside as a ".damaged" copy and never written over.
+Want to look first? Double-click **`start-demo.cmd`** for a made-up office ([Demo](#demo)). More detail:
+[Install and start](#install-and-start). Using an AI helper to install, review or update it? It should follow
+**[AGENTS.md](AGENTS.md)**.
 
-## What's new in 0.1.17
-
-- **A stronger audit.** SQL files are scanned; new rules for request data written into
-  roles or user records, a decoded token taken as the user, row-level security switched off and `WITH CHECK (true)`
-  policies; Supabase service keys in git history; secrets written in as a fallback. A rule that can only guess from a
-  pattern says **a pattern guess: check this by hand**.
-- **Honest wording.** A clean audit says "No known faults in the checks that ran", and that a pass is not proof the
-  app is safe. An audit older than the project's last change says **changed since: scan again**. Live says one answered
-  request does not show that logins, data or alerts work. Backups say a zip is not encrypted.
-- **Publish guard:** an open Critical or High fault from Review with AI is named before a push (it does not stop the
-  push: it is unverified). A pre-push hook of your own that only mentions the guard is never removed, and the line to
-  add by hand keeps `$`, backticks and quotes in a folder name as they are.
-- **Run asks again** when any part of an npm script changes, or its pre or post script (`prestart`, `postdev`), and
-  shows them. Two projects moved to a clean port at once get two ports.
-- **Backups:** a file made after the plan goes in; a second Start while one starts is refused; a zip deleted from the
-  drive no longer counts as a backup (✕ Backup zip gone, in Needs attention too); Keep last N never deletes the newest
-  complete backup for newer ones that left files out; a folder that is really a junction into a project is refused.
-- **Your data is never wiped unseen.** A data file that cannot be read is copied aside first; if even that copy cannot
-  be made, the file is not written over at all (settings, prompts, To Do, the office ledger, the shop) and the window
-  says why. A change refused for one part (To Do settings, office settings) changes nothing.
-- **To Do:** an impossible date (31 February) is not a date; a damaged quick check is mended and comes up now.
-- **Smaller:** an edit deep in a project's folders counts as a change; working days count Monday after a clock change; a
-  Codex session that crosses into a new month counts there only what was used there; Check a skill finds "read the
-  key, then send it to an address" said the other way round.
+**[What you can do](#what-you-can-do)** · **[Safety and privacy](#safety-and-privacy)** ·
+**[The built-in audit](#the-built-in-audit)** · **[Changes (CHANGELOG)](CHANGELOG.md)** · **[Licence](#licence)**
 
 ## What you can do
 
@@ -107,14 +60,31 @@ a tile: run its local copy, check its git and live site, audit it for common sec
 - **Make the office yours.** As your staff work, the tokens they make can be spent on office improvements: rooms,
   furniture, treats and a playable arcade machine.
 
+![The Projects tab: a tile per project with Run or Open, its port, and the Audit, Git, Live and Backup marks](screenshots/projects.png)
+
+*Projects (demo data): two local copies run (Open, with their port), a third project's port is held by another
+program (Use another port), and each tile carries its Audit, Git, Live and Backup marks.*
+
+![An audit window: two High findings, each with its place, its rule and the fix](screenshots/audit.png)
+
+*An audit: the live page loads a script and a hidden link that the project's own files do not have, the mark of a
+tampered site. Each finding names its place and rule, and can be set aside with Not a fault.*
+
+![The Project planner with Today's plan, and the To Do panel with Today, This week and This month](screenshots/planner.png)
+
+*The Project planner (turned on under Settings › Office) splits today's hours between the projects that matter most;
+the To Do on the right holds what you mean to work on today, this week and this month, quick checks included.*
+
+![Git's See what changed window: every changed line since the last commit, in red and green](screenshots/git.png)
+
+*Git, See what changed: every line changed since the last commit, to read before you commit. The office only reads
+git; it never commits or pushes.*
+
 ## How it works
 
 It runs only on your PC. It reads the transcripts Claude Code already keeps on your PC
 (`%USERPROFILE%\.claude\projects`) to show each thread; the project tools work without them, and the office is then
 simply empty. It is an independent project, not made by Anthropic.
-
-This is the head office: the office overview plus tools to manage your projects, scan and preview projects developed
-locally. If you prefer the office overview only, it's [AI Office Overview](https://github.com/Matthew4509/ai-office-overview).
 
 **Privacy:** it never changes or sends your transcripts. The only requests that leave your PC are plain page requests
 to the live addresses you add (their checks, and the audit's look at the live site, with a DNS lookup of its mail
@@ -128,21 +98,19 @@ commercial use, ask the owner first, through this repository on GitHub.
 Using an AI helper to install, review or update it? **[AGENTS.md](AGENTS.md)** has the steps it should follow,
 including how to check an update's signature and see what it changes before taking it.
 
-## What you need
-
-- **Windows 10 or 11** with **Microsoft Edge** (it ships with Windows).
-- **Node.js 22 or newer**: `install.cmd` checks, and offers to install the LTS version for you with winget
-  (Windows' own installer). Or get it from <https://nodejs.org>, default options. Nothing else to install: no npm
-  packages, no admin rights.
-- An AI coding app that keeps its threads as transcripts in `%USERPROFILE%\.claude\projects` (Claude Code does). The
-  project side works without it; the office then has no staff.
-
 ## Install and start
+
+**What you need:** Windows 10 or 11 with Microsoft Edge (it ships with Windows), and Node.js 22 or newer:
+`install.cmd` checks, and offers to install the LTS version for you with winget (Windows' own installer), or get it
+from <https://nodejs.org>, default options. Nothing else to install: no npm packages, no admin rights. The office's
+staff come from an AI coding app that keeps its threads as transcripts in `%USERPROFILE%\.claude\projects` (Claude
+Code does); the project side works without it.
 
 1. Get it **inside the folder that holds your projects** (for example `C:\Users\you\projects`): on its first start
    the office lists the folders next to it. Anywhere else works too; you then add your projects folder under
    **Settings › Folders**.
-   - **Download the release zip** and unzip it there. It updates itself like any other copy (see **Update** below).
+   - **Download the release zip** from the
+     [Releases page](https://github.com/Matthew4509/ai-head-office-overview/releases) and unzip it there. It updates itself like any other copy (see **Update** below).
    - **Or clone it with git**: in that folder, run
      `git clone https://github.com/Matthew4509/ai-head-office-overview.git`
 2. Double-click **`install.cmd`**. It checks Node.js (and offers to install it), asks whether you want a desktop
@@ -160,7 +128,7 @@ Start with Windows. From then on, open it from the desktop icon, from **`index.h
 local copy it started. From a command line: `node server.js --stop`, and `node server.js --status` (exit code 0 =
 running).
 
-**Update:** Settings › **Update** checks GitHub, shows what the newer version changes, and takes it in one click (only
+**Update:** Settings › About › **Check for updates** asks GitHub, shows what the newer version changes, and takes it in one click (only
 a version signed by the office's maker; **Go back** undoes it). Updates need Git, the free program that fetches them:
 if it is missing, Update offers **Install Git** (Windows' own installer, in a window that asks before it changes
 anything). A copy from the release zip (0.1.13 or newer) is linked to GitHub by its first update, after checking its
@@ -336,8 +304,6 @@ alone: delete the office's folder afterwards to remove it completely (its `data`
   the office opened and in all; click to fold it open), their last messages and steps, **Open** in the AI desktop app
   when it has a record of the thread, and their project's marks.
 
-![The Projects tab](screenshots/projects.png)
-
 ### Audit, Git and Live
 
 Each mark opens its window:
@@ -378,8 +344,6 @@ Each mark opens its window:
   the drive private. With **Keep last N** on, the newest complete backup is never deleted for newer ones that left
   files out. **Back up now…** is in a
   tile's More menu too.
-
-![An audit](screenshots/audit.png)
 
 ## Settings
 
@@ -485,169 +449,24 @@ entry shows its folder name and the first sentence of its README.
 
 ## The built-in audit
 
-A simple check on purpose: it catches common core faults, not everything. **Critical or High = fix first;
-Medium = a warning; Low and Info = true but rarely harmful** (accessibility polish, search-engine details, working
-notes, a test file that checks nothing): they sit folded at the bottom of the audit and never change its verdict.
-Each rule keeps a **record** from the places people set aside as not a fault, across all your projects: a rule set
-aside in 3 or more files, and more often than it still stands, shows "check this one" beside its findings, and the
-audit lists the record of every rule it shows that someone has judged.
+A simple check on purpose: it catches common core faults, not everything, and a pass is not proof the app is safe.
+**Critical or High = fix first; Medium = a warning; Low and Info = true but rarely harmful.** It reads:
 
-- **Code (about 130 rules):** private and API keys (placeholders and made-up keys are told apart), and a key or
-  password taken out of the files that an older version in the **git history** still holds (SEC-012: Critical once
-  pushed, since anyone with a copy has it; High while it is only on this PC; the key itself is never shown), service keys,
-  passwords in code, hosting passwords saved by an editor, request data in SQL (PHP, Node, Python), in
-  eval/include/system/shell commands, in unserialize or pickle, choosing a file to read or a place to redirect to;
-  outside data going into the page as HTML or run as code; unescaped echo; weak password hashes, `==` on tokens,
-  guessable random tokens, unsigned sign-in tokens, a visitor address taken from a header the visitor can write;
-  POST forms with no token; uploads with no type check; CORS that trusts any site; certificate checks switched off;
-  errors or a debug console shown to visitors; servers bound to 0.0.0.0; phpinfo pages; trackers printed before
-  consent; a privacy page that does not name the outside services the site loads from; and `.env`, database dumps,
-  backups, archives, logs, package lists, `.git` or an old copy of the site inside a web root (an archive a page
-  links to is a download, so it is noted, not counted).
-  Also (`lib/rules-more.js`): uploads (an image decoded before its pixel count is checked, a photo kept with its GPS
-  details, a cut-off JPEG accepted, a zip or gzip unpacked with no limit, an upload too big reported as "choose a
-  file", an upload checked after it is moved, a request body read with no cap); a GET that signs out or changes data;
-  sign-in gaps (wrong tries counted per email, a limit keyed on the full IPv6 address or on CF-Connecting-IP from
-  anyone, a password changed without the current one or leaving other devices signed in, secrets compared with ==,
-  a sign-in state that is optional, a provider's email trusted unverified, a reset form that tells whether an email
-  has an account, a check skipped when its secret is empty, a token from the address kept in browser storage,
-  SameSite=None with no Origin check, CORS for every subdomain); payments (a capture marked paid without its status,
-  a balance read then spent in a second query, a webhook answering 200 to a bad signature, Stripe livemode);
-  JSON from a request used unchecked, a typed price cut to whole numbers, rows paged in code, a quantity with no
-  ceiling, a CSV export that runs formulas, text cut mid-character, the UTC date used as today, PDF images squashed
-  and Latin-1 PDF fonts; keepalive saves too big to send, data files with no ETag, a 429 with no Retry-After, a
-  typed address fetched after only filter_var, a build that writes over an existing release zip; JSON printed into a
-  script unescaped, a typed link printed as an href, typed text in a regular expression, a log line, a mail header
-  or a Host-header link, postMessage to "*", exception text sent to visitors, a command-line tool in the web folder,
-  a fixed temp file name, a CDN script with no integrity check; .htaccess rewrites that drop the https redirect,
-  php_flag without IfModule, a dot-file rule that blocks /.well-known/; success shown without checking the reply, a
-  fixed "Something went wrong", mail() not checked, an empty catch round a save, stored settings parsed outside try,
-  delete with no confirm, a Back button that is history.back(), a service worker cache that never changes, checkboxes
-  sharing a name without [], a component used without its import; working notes in shipped comments (review ids,
-  commits and dates); text under 12px, pop-ups with no role="dialog" and labels not tied to their field.
-  Across files (`lib/cross.js`, the project read as a whole): a public form that saves or mails with no per-visitor
-  limit or no cap for everyone, a public call to a paid outside service with no cache and no cap; a table that
-  requests keep adding to and the clean-up job leaves out; a public link that answers with the whole row; a webhook
-  that ignores its handler's failure and answers 200; a release build that copies a whole folder holding notes or an
-  installer, or leaves out a file its page links to; a page promising deletion after a time with nothing in the code
-  deleting by age; the privacy page against the code (a picture host built in a script, "nothing kept on your
-  device" with browser storage in use, a service named that the site no longer loads, outside loads with no privacy
-  page at all); one place saving a record without the validator the others run; a row changed or deleted by its
-  number alone; an action switch whose admin actions any signed-in person can run; the same price with two values in
-  two files; a field the save step does not clean printed raw; deleting a record that leaves its uploads or its baked
-  page behind; "forget everything" leaving keys behind; an /api/ address the page calls with no route on the server;
-  a feature switched off only in the page's settings; install notes promising an older PHP or Node than the code
-  needs; backups or logs written into the web folder with no deny rule for them; a Content-Security-Policy that
-  blocks the site's own form or script; long-cached scripts and styles linked with no version; a test file that
-  checks nothing.
-- **AI agent files (`lib/agents.js`):** the files Claude Code, Codex, Cursor and the like read as instructions or run
-  on their own: `CLAUDE.md`, `AGENTS.md`, every `SKILL.md` and the scripts beside it, commands, `.claude/settings.json`
-  (hooks and permissions) and `.mcp.json`. A fault here is an attack on you, the person using the agent: an
-  instruction hidden where the agent reads it and you do not (an HTML comment, an element styled out of sight,
-  invisible Unicode characters, direction-flipping characters), text telling the agent to ignore its other
-  instructions, keep something from you or send keys away, a hook or script that downloads a program and runs it or
-  runs encoded code, a script that reads your SSH keys or saved passwords, collects every environment variable,
-  posts to a drop box (a chat webhook, a paste site, a tunnel, a bare IP address) or sends your key to a service the
-  skill never names, one that sets itself up to run again later, permission checks switched off, any command allowed
-  without asking, an MCP server fetched at whatever version is newest, and every project MCP server switched on.
-  A worktree copy inside `.claude` is the project again, so it is not read twice. The same install line is a warning
-  in a guide (it names where the program comes from) and Critical in a hook or script, which runs it on its own.
-  **A saved secret (AGENT-023, High):** a password, key or token inside `.claude/settings.local.json`,
-  `.claude/settings.json` or `.mcp.json`. Claude Code's "Yes, and don't ask again" keeps the approved command word for
-  word, so a password typed into it (`PGPASSWORD=`, `sshpass -p`, `mysql -p…`, `curl -u`, a token in an address or
-  header) sits in the file, and the file is often committed or zipped. Every string in the file is read: allow rules,
-  `env`, hooks, MCP arguments, environment and headers. A variable (`$DB_URL`), a placeholder and a wildcard rule
-  (`Bash(npm run:*)`) are quiet, and the value is never repeated in a finding. Git history, forks and older copies are
-  not read, so rotate a secret that was ever saved. A file the project itself ignores is softened to Medium like any
-  other leak; Claude Code's own entry in your **global** git ignore list does not count, because it never travels with the
-  project. **SEC-024 (Medium):** `.claude/settings.local.json` holds saved approvals and git tracks it, or the project's own
-  `.gitignore` does not cover it. A backup zip of a project with such a secret says in its note and its `.txt` that the
-  zip is not encrypted (the file is still zipped as it is).
-- **Settings › Check a skill** runs the same check on a skill, plugin or agent folder **before** you install it:
-  paste its `SKILL.md`, or choose its folder or its `.zip` / `.skill` file. It answers **Do not install**, **Read these
-  first** or **No known attack found**, and lists what the skill does: the scripts and hooks it runs, the services it
-  talks to and the keys it reads. A skill that runs code is never called safe, only "no known attack found": no scan
-  can prove code is safe. Nothing in it is run, and nothing is sent anywhere. From a terminal,
-  `node tools/skill-check.js <folder or zip>` does the same; with no folder it checks every skill you already have
-  (`~/.claude/skills`, `~/.claude/plugins` and `.claude/skills` in the folder you run it from).
-- The same fault in several release copies of a file is reported once, with the other copies listed.
-- **Localhost (only while the copy runs, only localhost addresses):** security headers, session cookie flags, folder
-  listing, and whether files like `/.env`, `/.git`, editor FTP settings, `/error_log` or `/backup.zip` can be
-  downloaded. A file the local dev server hands out but the project's `.htaccess` blocks on a real server is noted,
-  not counted.
-- **Live (only with a live address):** the live site's headers (checked there instead of on localhost, since a local
-  dev server leaves out what the real server adds; a CSP that limits no scripts counts), https redirects (also for an
-  admin folder with its own `.htaccess`), certificate expiry, and whether `/.env`, `/.git/HEAD`, `/error_log`,
-  `package.json`, `composer.json` or an old copy at `/old/` can be fetched. Also: the home page's own stylesheet,
-  scripts and an API address they call answering without the security headers the page has; a library version with
-  known holes in a served script's banner (axios, jQuery, lodash, Moment.js, Bootstrap); a folder listing on the
-  folders those files sit in; a made-up address answering 200 (soft 404); no meta description; a canonical address
-  that does not answer; robots.txt hiding a page the sitemap asks to index; a sitemap page the project no longer has
-  but the host still serves; and no DMARC record on the domain (a DNS lookup). These add about ten paced requests.
-- **Live vs local:** the live home page and up to three pages it links to are compared with the same pages of the
-  running local copy (or, when it is not running, with the project's files). Anything outside the site that the
-  **live** page loads or links to, which the local page does not have and no project file names, is reported: an
-  outside script, frame or form target (**High**), a hidden link (**High**, the mark of SEO spam), an inline script
-  written to hide what it does (**High**), a script file that differs from yours and reaches a new address (**High**),
-  or a visible link or picture (Medium: content you added on the live site explains it). A setting printed only on
-  the live site (an analytics tag your code adds there) is named in your files, so it is noted, not counted.
-  Live pages are asked **one every 5 seconds** and the compare stops at the first firewall or "too many requests"
-  answer, because a burst of requests can get your own address blocked by the host.
-- **What publishing would give away about you (the disclosure pass):** your private details (a list you fill in
-  under **Settings › Private details**, plus what the office reads from this PC each time: your user name, PC name,
-  home folder, git name and email, and your projects folder), the **names of your other projects** (not inside a
-  link, and a name that is an ordinary word only when written as a path to it, such as `../notes/`), an **AI or
-  prompt trail** (AI tool folders and settings such as `.claude/` or `CLAUDE.md`, handover notes, prompt and revert
-  notes, AI sign-offs, thread ids, chat links, "start here" markers naming a note, page copy saying an AI wrote it,
-  and a person quoted by name and date; wording credited to "his" or "the owner's" rule counts only inside a
-  comment, so a story or a help page stays quiet) and **local paths** that name a user (`C:\Users\<name>\…`). Your
-  git name inside a link (`github.com/<name>/<repo>`) is allowed on purpose: it is the public address you publish
-  at. It reads what would be
-  published: the files git tracks, the files git would add (marked "not in git yet"), every past version of every
-  file on every branch, commit messages, the email on every commit (marked already on the remote, not pushed yet,
-  or only on this PC), the newest zip in each folder with the zips inside it, an older zip that a file in the
-  project links to, and zips that only the git history still holds. Each finding names the first few lines that
-  hold the same kind of detail, so fixing one does not hide the rest. Ignored files are not read; a
-  folder with no git is read through its `.gitignore`. A private detail or a commit email that is not a noreply
-  address is **High** wherever it is. Another project's name, an AI trail or a local path is Medium in what visitors
-  are served (pages, scripts, a web folder, a release zip), Low in a file that only lives in the repository (notes,
-  tests, tools, docs) and Info when only the git history or a commit message still holds it. **A finding shows the label, never the detail**, so the report is safe
-  to paste into an AI. `node tools/disclose.js <folder>` runs the same pass from the command line.
-  A handover or other AI working-notes file is one finding (the fix is to keep the file out), naming what its lines
-  hold and High when one holds a private detail; the same line in the file, its history and the zips that ship it is
-  one finding with the other places listed.
-  It also reads file and folder names and zip entry names (a detail in a name is printed as its label), Word, Excel
-  and PowerPoint files, UTF-16 text, details written encoded (`%40`, `&#64;`, `@` for @) and minified files up
-  to 16 MB (long lines in slices). What it cannot read (PDFs, databases, `.tar.gz`, files over 16 MB) is named in a
-  note, never passed over silently. Zips are unpacked up to 300 MB / 20,000 entries per scan, so a "zip bomb" stops
-  with a note instead of freezing the office.
-- The code rules leave out `node_modules`, `.git`, `vendor`, build and release copies, and test folders.
-- **Old copies of the app** inside a project folder are left out too, so a fault is counted once, where the app
-  lives: an `original ...` folder, a `...-fixes` copy, `old/` or `backups/`, an unpacked release (a `name-v1.2.3/`
-  beside `name-v1.2.3.zip`, or a version folder inside `releases/`), older versions side by side (the highest
-  stays), and copies like `my-app/` beside `my-app-php/` in a folder with nothing of its own (the one
-  `.claude/launch.json` starts is the app, else the one changed last). The notes name every folder left out and
-  why. The private-detail pass still reads a left-out copy that git would publish. To scan one anyway:
-  `"auditInclude": ["old"]` in the project's `project.json` (or its entry in the office's `projects.json`).
-- **Not a fault…** beside a finding sets that one place aside, with your reason and who checked it. It is kept in
-  `data\judged.json` and matched by the line's text: **edit the line and the finding comes back**. The set-aside list
-  sits at the bottom of the audit, each with **Bring back**. A judgement must name one place: one for a whole project
-  or a whole file is refused, so it can never switch a rule off.
-- **Import report-back…** reads a "False flags" table (| Rule | Where | Verdict | Why | What the rule should do |),
-  pasted or opened from a file. `false` sets that place aside; `duplicate of <id>` keeps the finding and tags it with
-  the id it is already known as; anything else is left alone, and each row that could not be used says why.
-- Older set-asides written by hand as `auditAccept` in the office's `projects.json` still work. A project's own
-  `project.json` cannot set its findings aside (a download could hide its own faults); if it asks to leave folders out
-  (`auditSkip`), the audit names them in its notes.
-- **Copy faults** puts the list on the clipboard to paste into the AI you use.
-- **Review with AI…** builds a review prompt for the project, for the faults no rule finds (money, grants, what the
-  pages promise, who may do what, PDFs, error messages, capacity, time windows, releases): a 13-point checklist, the
-  files to read first (money, sign-in and roles, forms, privacy and terms, uploads and exports, release), what the
-  scanner already reports and what was set aside. The project is named by its folder only and private details are
-  replaced by their labels. Copy it into any AI (the office opens none and sends nothing). The AI answers with a
-  **Findings** table (Id | Severity | Category | Where | Evidence | Fix) and a **False flags** table; paste the answer
-  into **Import report-back…**. Each finding must name one place (file:line); it goes on the project's fault list in
-  `data\faults\` (open, fixed or not a fault, with who and when; a finding imported again keeps its status).
+- **The code** (about 135 one-file rules and 30 across files): keys and passwords in the files or in the git history,
+  request data reaching SQL, shell commands or the page, weak sign-in and payment handling, uploads, files left in a
+  web root, and more.
+- **AI agent files** (`CLAUDE.md`, `AGENTS.md`, skills, hooks, `.claude/settings*.json`, `.mcp.json`): hidden
+  instructions, scripts that download and run programs or send your keys away, permission checks switched off, and
+  passwords or tokens saved by "Yes, and don't ask again". **Settings › Check a skill** runs the same check on a skill
+  before you install it.
+- **The running local copy and the live site** (only those addresses): security headers, files that can be downloaded,
+  certificates, and anything the live page loads that your own files do not have.
+- **What publishing would give away about you**: your private details, other projects' names, an AI or prompt trail
+  and local paths, in the files, git history, commit emails and zips. A finding shows the label, never the detail.
+
+**Not a fault…** sets one place aside, **Copy faults** puts the list on the clipboard, and **Review with AI…** builds a
+prompt for the faults no rule finds. Every check, and how each one decides:
+**[docs/built-in-audit.md](docs/built-in-audit.md)**.
 
 ## Safety and privacy
 
@@ -658,9 +477,9 @@ audit lists the record of every rule it shows that someone has judged.
   requests that leave your PC are plain page requests (GET, no cookies, no sign-in) to the live addresses you add: one
   per site when the office starts and every 5, 10 or 15 minutes (your choice), and up to a dozen, 5 seconds apart, when
   you audit a project that has one. If you tick **Settings › About › Check online for a newer Git**, the office also
-  asks GitHub once a day for the newest Git for Windows version (off until you tick it). Opening **Settings ›
-  Update** (or pressing Check there) asks GitHub for the newest office: a list of this repository's release tags
-  (`git ls-remote`), and, when one is newer, a fetch of that one tag to check its signature.
+  asks GitHub once a day for the newest Git for Windows version (off until you tick it). Pressing **Settings › About ›
+  Check for updates** asks GitHub for the newest office: a list of this repository's release tags (`git ls-remote`),
+  and, when one is newer, a fetch of that one tag to check its signature. Nothing is asked until you press it.
 - **Transcripts** (`%USERPROFILE%\.claude\projects`) are read once for both the staff and the token counts per project,
   then only what each one gained; Codex sessions (`%USERPROFILE%\.codex\sessions`) are counted too. They are read,
   never changed or sent. A person's card shows text from your own threads, so a screenshot of it can show private work.

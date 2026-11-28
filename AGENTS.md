@@ -41,8 +41,8 @@ https://github.com/Matthew4509/ai-office-overview. Explain the difference and le
    print that it is running; the page is http://127.0.0.1:8880/. The first start reads every transcript once (up to a
    minute); the page says "Loading" meanwhile, and shows a Welcome window the user answers.
 7. Tell the user: Settings (the gear, top right) has Folders (add their projects folder if the list is empty), Setup (shortcuts,
-   and advanced setup for hooks: see below), Update (a newer version from GitHub, taken in one click), Help and About
-   (Quit, Uninstall).
+   and advanced setup for hooks: see below), Backups, Office, Private details, Check a skill, Help and About (Update: a
+   newer version from GitHub, taken in one click; Quit; Uninstall).
 
 ## Update it
 A release is a tag `v<version>` on https://github.com/Matthew4509/ai-head-office-overview whose message carries an
